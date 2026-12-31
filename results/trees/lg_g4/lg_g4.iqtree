@@ -1,0 +1,177 @@
+IQ-TREE 2.4.0 built Feb  7 2025
+
+Input file name: g_alignment.fasta
+Type of analysis: tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 20261231
+
+REFERENCES
+----------
+
+To cite IQ-TREE please use:
+
+Bui Quang Minh, Heiko A. Schmidt, Olga Chernomor, Dominik Schrempf,
+Michael D. Woodhams, Arndt von Haeseler, and Robert Lanfear (2020)
+IQ-TREE 2: New models and efficient methods for phylogenetic inference
+in the genomic era. Mol. Biol. Evol., in press.
+https://doi.org/10.1093/molbev/msaa015
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+SEQUENCE ALIGNMENT
+------------------
+
+Input data: 17 sequences with 672 amino-acid sites
+Number of constant sites: 86 (= 12.7976% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 86 (= 12.7976% of all sites)
+Number of parsimony informative sites: 554
+Number of distinct site patterns: 626
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: LG+G4
+
+State frequencies: (model)
+
+Model of rate heterogeneity: Gamma with 4 categories
+Gamma shape alpha: 1.4641
+
+ Category  Relative_rate  Proportion
+  1         0.2197         0.2500
+  2         0.5825         0.2500
+  3         1.0482         0.2500
+  4         2.1496         0.2500
+Relative rates are computed as MEAN of the portion of the Gamma distribution falling in the category.
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -8406.6708 (s.e. 138.4168)
+Unconstrained log-likelihood (without tree): -4280.0128
+Number of free parameters (#branches + #model parameters): 32
+Akaike information criterion (AIC) score: 16877.3416
+Corrected Akaike information criterion (AICc) score: 16880.6468
+Bayesian information criterion (BIC) score: 17021.6699
+
+Total tree length (sum of branch lengths): 7.4028
+Sum of internal branch lengths: 6.0046 (81.1115% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Nipah_01' is drawn at root
+Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
+
++--Nipah_01
+|
++--Nipah_02
+|
+|        +--Nipah_03
+|     +--| (24.1/63)
+|     |  +**Nipah_05
+|  +--| (96.8/99)
+|  |  +--Nipah_04
++--| (89.4/89)
+   |        +--Hendra_01
+   |     +--| (99.7/99)
+   |     |  +--Hendra_04
+   |  +--| (96.3/97)
+   |  |  |  +**Hendra_02
+   |  |  +--| (93.8/97)
+   |  |     +--Hendra_03
+   +--| (96.8/94)
+      |                               +--Cedar_01
+      |             +-----------------| (100/100)
+      |             |                 +**Cedar_02
+      +-------------| (100/100)
+                    |   +----------------Ghana_01
+                    +---| (88.2/87)
+                        |                                         +--Langya_01
+                        |                                      +--| (88.6/71)
+                        |                                      |  +--Langya_02
+                        |                                   +--| (82.1/73)
+                        |                                   |  +--Langya_03
+                        +-----------------------------------| (100/100)
+                                                            |  +--Mojiang_01
+                                                            +--| (60.8/77)
+                                                               +--Mojiang_02
+
+Tree in newick format:
+
+(Nipah_01:0.0066225157,Nipah_02:0.0084386646,(((Nipah_03:0.0116096029,Nipah_05:0.0000024545)24.1/63:0.0030345115,Nipah_04:0.0085483064)96.8/99:0.0207160970,(((Hendra_01:0.0032781771,Hendra_04:0.0032987225)99.7/99:0.0532699499,(Hendra_02:0.0000024545,Hendra_03:0.0049574074)93.8/97:0.0203705459)96.3/97:0.1200538019,((Cedar_01:0.0031506862,Cedar_02:0.0000024545)100/100:1.3844913710,(Ghana_01:1.2496886227,(((Langya_01:0.0072253111,Langya_02:0.0055231806)88.6/71:0.0117178087,Langya_03:0.0158263959)82.1/73:0.0903052999,(Mojiang_01:0.0339298058,Mojiang_02:0.0361802630)60.8/77:0.0338356965)100/100:2.6977203330)88.2/87:0.3538027205)100/100:1.0855510740)96.8/94:0.1171391456)89.4/89:0.0125452617);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -8406.671915
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
++--Nipah_01
+|
++--Nipah_02
+|
+|        +--Nipah_03
+|     +--| (63)
+|     |  +--Nipah_05
+|  +--| (99)
+|  |  +--Nipah_04
++--| (89)
+   |        +--Hendra_01
+   |     +--| (99)
+   |     |  +--Hendra_04
+   |  +--| (97)
+   |  |  |  +--Hendra_02
+   |  |  +--| (97)
+   |  |     +--Hendra_03
+   +--| (94)
+      |                                +--Cedar_01
+      |             +------------------| (100)
+      |             |                  +--Cedar_02
+      +-------------| (100)
+                    |   +----------------Ghana_01
+                    +---| (87)
+                        |                                          +--Langya_01
+                        |                                       +--| (71)
+                        |                                       |  +--Langya_02
+                        |                                    +--| (73)
+                        |                                    |  +--Langya_03
+                        +------------------------------------| (100)
+                                                             |  +--Mojiang_01
+                                                             +--| (77)
+                                                                +--Mojiang_02
+
+
+Consensus tree in newick format: 
+
+(Nipah_01:0.0066197981,Nipah_02:0.0084359350,(((Nipah_03:0.0116056481,Nipah_05:0.0000024566)63:0.0030330392,Nipah_04:0.0085455199)99:0.0207182398,(((Hendra_01:0.0032770412,Hendra_04:0.0032963218)99:0.0532423043,(Hendra_02:0.0000024566,Hendra_03:0.0049548735)97:0.0203681929)97:0.1209812570,((Cedar_01:0.0031487796,Cedar_02:0.0000024542)100:1.3839241161,(Ghana_01:1.2502312626,(((Langya_01:0.0072203845,Langya_02:0.0055188694)71:0.0117044253,Langya_03:0.0158237466)73:0.0861346550,(Mojiang_01:0.0339101466,Mojiang_02:0.0361566394)77:0.0374430192)100:2.6947669457)87:0.3533361601)100:1.0844666014)94:0.1162996503)89:0.0125327149);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t lg_g4.treefile -m "LG+G4{1.46406}" --length 672
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s g_alignment.fasta --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s g_alignment.fasta --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Thu Dec 31 23:06:37 2026
+Total CPU time used: 63.03125 seconds (0h:1m:3s)
+Total wall-clock time used: 16.6623881 seconds (0h:0m:16s)
+

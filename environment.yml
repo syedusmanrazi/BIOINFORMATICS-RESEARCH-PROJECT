@@ -1,0 +1,26 @@
+# Tested on 2027-01-01 with Miniforge conda 26.11.0 on Ubuntu (WSL2): the environment built, resolved to
+# Python 3.15.3, all imports worked, the 9 project tests passed and the primary statistic was reproduced
+# (difference -0.1006 bits, permutation p = 0.1664). NOT tested on Windows: Smart App Control on the
+# development PC blocks conda's own executable (_conda.exe), and that policy was not bypassed.
+# The main analysis was run in a Python 3.14.7 venv (requirements.txt, env/versions.txt).
+# MAFFT 7.526 and IQ-TREE 2.4.0 are external binaries (scripts/fetch_tools.py, Windows builds; on Linux/macOS
+# install `mafft` and `iqtree` from bioconda). The conda test did not run MAFFT or IQ-TREE.
+name: henipavirus-study
+channels: [conda-forge, bioconda]
+dependencies:
+  - python>=3.12
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - plotly
+  - requests
+  - biopython
+  - ipykernel
+  - nbformat
+  - nbclient
+  - pip
+  - pip:
+      - streamlit
+      - py3Dmol
+      - logomaker

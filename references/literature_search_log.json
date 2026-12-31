@@ -1,0 +1,90 @@
+{
+  "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "queries": [
+    {
+      "label": "core_structure_nipah",
+      "query": "TITLE_ABS:\"Nipah\" AND TITLE_ABS:\"ephrin\" AND TITLE_ABS:\"structure\"",
+      "hits_returned": 17,
+      "new_unique_kept": 17,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "henipavirus_g_ephrin",
+      "query": "TITLE_ABS:\"henipavirus\" AND TITLE_ABS:\"ephrin\"",
+      "hits_returned": 25,
+      "new_unique_kept": 18,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "attachment_glycoprotein_receptor",
+      "query": "(TITLE_ABS:\"Nipah\" OR TITLE_ABS:\"Hendra\") AND TITLE_ABS:\"attachment glycoprotein\"",
+      "hits_returned": 25,
+      "new_unique_kept": 21,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "cedar_virus_receptor",
+      "query": "TITLE_ABS:\"Cedar virus\"",
+      "hits_returned": 25,
+      "new_unique_kept": 20,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "langya_virus",
+      "query": "TITLE_ABS:\"Langya\"",
+      "hits_returned": 25,
+      "new_unique_kept": 20,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "mojiang_virus",
+      "query": "TITLE_ABS:\"Mojiang\"",
+      "hits_returned": 25,
+      "new_unique_kept": 15,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "ghana_bat_virus",
+      "query": "TITLE_ABS:\"Ghanaian bat\" OR TITLE_ABS:\"Ghana virus\" OR TITLE_ABS:\"GhV\"",
+      "hits_returned": 25,
+      "new_unique_kept": 16,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "henipavirus_conservation_evolution",
+      "query": "TITLE_ABS:\"henipavirus\" AND (TITLE_ABS:\"evolution\" OR TITLE_ABS:\"conservation\" OR TITLE_ABS:\"phylogen*\")",
+      "hits_returned": 18,
+      "new_unique_kept": 14,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "receptor_binding_residue_conservation",
+      "query": "TITLE_ABS:\"receptor-binding\" AND TITLE_ABS:\"conservation\" AND TITLE_ABS:\"virus\"",
+      "hits_returned": 25,
+      "new_unique_kept": 24,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "ephrin_b2_b3_tropism",
+      "query": "TITLE_ABS:\"ephrin-B2\" AND TITLE_ABS:\"Nipah\"",
+      "hits_returned": 25,
+      "new_unique_kept": 12,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "henipavirus_diversity_bats",
+      "query": "TITLE_ABS:\"henipavirus\" AND TITLE_ABS:\"bat\" AND TITLE_ABS:\"diversity\"",
+      "hits_returned": 17,
+      "new_unique_kept": 12,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    },
+    {
+      "label": "g_glycoprotein_structure_general",
+      "query": "TITLE_ABS:\"paramyxovirus\" AND TITLE_ABS:\"attachment\" AND TITLE_ABS:\"receptor binding\"",
+      "hits_returned": 25,
+      "new_unique_kept": 23,
+      "retrieved_utc": "2026-12-31T17:17:38+00:00"
+    }
+  ],
+  "unique_records": 212
+}

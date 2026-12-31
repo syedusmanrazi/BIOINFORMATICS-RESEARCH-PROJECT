@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Henipavirus G conservation report</title><style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+body { font-family: Cambria, Georgia, serif; font-size: 10.2pt; line-height: 1.42; color: #1a1a1a; max-width: 178mm; margin: 0 auto; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 4pt; }
+h2 { font-size: 12.5pt; margin: 14pt 0 4pt; border-bottom: 1px solid #bbb; padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 10.6pt; margin: 9pt 0 2pt; break-after: avoid; }
+.byline { color: #555; font-size: 9pt; margin: 0 0 8pt; }
+.abstract { background: #f4f2ea; border-left: 3px solid #b3202b; padding: 7pt 10pt; font-size: 9.6pt; margin-bottom: 6pt; }
+p { margin: 3pt 0 5pt; text-align: justify; }
+figure { margin: 8pt auto; break-inside: avoid; text-align: center; }
+figure img { width: 100%; }
+figcaption { font-size: 8.6pt; text-align: left; color: #333; margin-top: 2pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 3pt 0 8pt; break-inside: auto; }
+th { background: #e9ecef; text-align: left; padding: 2pt 4pt; } td { padding: 1.5pt 4pt; border-bottom: 1px solid #ddd; }
+tr { break-inside: avoid; }
+.tablecap { font-size: 8.6pt; margin-top: 6pt; break-after: avoid; }
+ol.refs { font-size: 8.4pt; padding-left: 16pt; } ol.refs li { margin-bottom: 2pt; }
+ul { margin: 2pt 0 4pt; padding-left: 16pt; } .small, .small li { font-size: 8.6pt; }
+code { font-size: 8.8pt; }
+</style></head><body>
+<h1>Evolutionary conservation of the ephrin-binding interface in henipavirus attachment glycoproteins:
+a comparative sequence and structural bioinformatics study</h1>
+<p class="byline">Author: Syed Usman Razi &nbsp;·&nbsp; Computational analysis, code and first draft produced
+with Claude (Anthropic AI assistant), audited phase by phase &nbsp;·&nbsp; Analysis date: 31 December 2026</p>
+
+<div class="abstract"><b>Abstract.</b> The attachment glycoprotein (G) of henipaviruses binds ephrin receptors through a surface that
+crystal structures have mapped for Nipah, Hendra, Ghana and Cedar viruses. We asked whether the G residues that touch ephrin in these
+structures are more conserved than the rest of the protein. We assembled 17 G sequences from six henipavirus groups (each protein
+verified against its source genome), aligned them with MAFFT L-INS-i (672 columns; 604 used for statistics), inferred a
+maximum-likelihood tree (FLU+G4; 7 of 14 internal branches well supported), and mapped 683 contact residues
+(heavy atoms within 4.5 Å of ephrin; 20 complex copies in 8 structures) onto alignment columns. Contact columns had a mean
+Shannon entropy of 1.37 bits versus 1.47 bits for all other columns (difference -0.10 bits; 95% block-bootstrap CI
+-0.28 to +0.06; circular-shift permutation p = 0.17), a difference that the data do not distinguish from zero.
+The estimate was negative in all 21 of 21 analyses, and was nominally significant in 2 of 20 secondary analyses, notably against other
+surface-exposed columns (&minus;0.36 bits, p = 0.015); none of these was corrected for multiple testing. With six lineages, one of them represented by a
+single sequence, the study has little power. Conservation is reported descriptively; it is not evidence of selection, receptor specificity or infectivity.</div>
+
+<h2>1. Introduction</h2>
+<p>Henipaviruses (family <i>Paramyxoviridae</i>) include Nipah, Hendra and Cedar viruses and a growing set of bat- and shrew-associated
+relatives, among them Ghana, Mojiang and Langya viruses [11, 22]. The attachment glycoprotein G, a &beta;-propeller protein, binds ephrin-B2 and, for Nipah virus, ephrin-B3 [2, 24]. Structures of the Ghana virus G with
+ephrin-B2 showed a &ldquo;surprisingly conserved mode&rdquo; of ephrin-B2 recognition despite less than 30% sequence identity to Nipah and Hendra
+G [14], Cedar virus G uses ephrin-B2 through a binding site described as structurally distinct that can also accommodate other
+ephrins [13], with a key region directing ephrin-B1 use [17]. Langya virus G resembles Mojiang virus G, shows no ephrin-B binding
+in the assays reported, and no ephrin complex exists for it [8, 22]; no A- or B-class ephrin was found to be a primary Mojiang
+receptor [4].</p>
+<p>These studies compare a few complexes qualitatively. We found none in our search that reports a per-position statistical comparison of contact
+versus non-contact conservation across the genus, but that search was limited (Europe PMC, 12 queries, 212 records screened, 21 papers curated
+from abstracts; Google Scholar and PubMed were not queried and full texts were not read), so <b>we do not claim novelty</b>. The question here is
+narrow and descriptive: <i>are experimentally observed ephrin-contact residues of henipavirus G more conserved among the sampled sequences than
+the remaining protein?</i> Conservation across a handful of lineages is not selection, and we do not test selection.</p>
+
+<h2>2. Methods</h2>
+<h3>2.1 Sequences and quality control</h3>
+<p>Henipavirus G proteins were discovered in NCBI Protein (3,194 records under taxids for <i>Henipavirus</i>, Langya and Mojiang; the latter two are
+not returned by the genus-level query), and 252 candidate GenPept records were retrieved. Because divergence, not abundance, matters here, a
+fixed rule selected sequences within each group: cap of 5 Nipah, 4 Hendra and 3 Langya sequences, all Cedar, Ghana and Mojiang records, chosen by
+farthest-point selection on MAFFT p-distance (ambiguity codes ignored; records with &gt;1% ambiguous residues ineligible). The ambiguity threshold was
+added after a first selection preferred sequences with long runs of X, i.e. it was chosen post hoc, and this is documented in the Phase 2 audit. Every selected protein
+was checked against the translation of the CDS of its source genome record (all matched). Three RefSeq records identical to another retained sequence
+were excluded and logged. The curated set has 17 sequences: Nipah 5, Hendra 4, Cedar 2, Ghana 1, Langya 3, Mojiang 2. Core references are AAK29088.1
+(Nipah), AAC83193.2 (Hendra), AFP87279.1 (Cedar) and AFH96011.1 (Ghana).</p>
+<h3>2.2 Alignment and phylogeny</h3>
+<p>Sequences were aligned with MAFFT v7.526 [12] using L-INS-i (<code>--localpair --maxiterate 1000</code>); <code>--auto</code> served as a sensitivity run.
+A maximum-likelihood tree was inferred with IQ-TREE 2.4.0 [15]: ModelFinder [10] selected the model by BIC, support came from
+1,000 ultrafast bootstrap replicates [9] and 1,000 SH-aLRT replicates [7], and sensitivity runs used columns with &le;50% gaps and a
+fixed LG+G4 model. Branches with SH-aLRT &ge; 80 and UFBoot &ge; 95 were called well supported. Trees were midpoint-rooted for display only (seed 20261231).</p>
+<h3>2.3 Per-column conservation</h3>
+<p>For each alignment column, gaps were not counted as residues; we computed gap frequency, number of distinct residues, dominant-residue frequency and Shannon
+entropy H = &minus;&sum;p<sub>i</sub> log<sub>2</sub> p<sub>i</sub>. Because sampling per virus is uneven (Nipah 5, Ghana 1), the primary measure is
+<i>species-weighted</i>: each group contributes total weight one. Columns with more than 50% gaps (68 of 672) were excluded from statistics by a rule fixed beforehand.</p>
+<h3>2.4 Structures and contact definition</h3>
+<p>Eight complexes were retrieved from the Protein Data Bank [1] (Table 1). Biopython's structure modules cannot run on the analysis PC (blocked by
+Windows Application Control, not bypassed), so we wrote an mmCIF parser and used SciPy [21] k-d trees; unit tests cover quote handling, loops,
+exclusion of hydrogens, waters and extra models, insertion codes, and the sequence mapper. Each crystallised construct was placed on the full-length curated
+reference by local alignment and cross-checked against SIFTS [20] offsets and PDB author numbers; mapped residues were 100% identical to the reference and
+agreed with SIFTS; the few residues in tags or linkers were left unmapped (none contacts ephrin). A G residue is a <i>contact</i> if any heavy atom lies within 4.5 Å (sensitivity: 4.0 and 5.5 Å) of its partner ephrin chain. Relative solvent accessibility
+was computed on the G chain alone by the Shrake&ndash;Rupley algorithm [18] with maximum areas from Tien et al. [19]. Multiple complex copies within an entry are not independent and are collapsed to
+alignment columns.</p>
+<h3>2.5 Statistics</h3>
+<p><b>Primary analysis</b> (specified in the analysis script before it was run): species-weighted entropy of columns that contact ephrin in at least one of the 8 structures versus all other analysis columns; test statistic
+the difference of means; inference by circular-shift permutation of contact labels along the alignment (exact over all 672 shifts, one-sided), which preserves clustering of contacts and
+respects that neighbouring columns are not independent; uncertainty by a block bootstrap (10-column blocks, 5,000 resamples). <b>Secondary analyses</b> (all labelled as such, no multiplicity correction): comparison with
+non-contact columns inside the contact span (head domain), with exposed non-contact columns (median relative SASA &ge; 0.2), per virus and per receptor, alternative cutoffs, dominant-residue frequency and unweighted entropy, MAFFT
+<code>--auto</code>, and leaving each virus group out of the entropy calculation.</p>
+<h3>2.6 Reproducibility and AI assistance</h3>
+<p>Code, parameters, tool versions and SHA-256 checksums of binaries are in the repository; each phase ended with a written audit (<code>results/audits/</code>). The analysis and
+this manuscript were produced with an AI assistant (Claude); numbers in the text are generated from the result tables by <code>scripts/build_report.py</code>. The literature was
+assessed from abstracts (Europe PMC) only.</p>
+
+<h2>3. Results</h2>
+<h3>3.1 Data set, alignment and phylogeny</h3>
+<p>The curated alignment has 17 sequences and 672 columns, of which 581 (86.5%) are gap-free and 46 are invariant. Mean pairwise identity within groups is high (Nipah 96.6%,
+Hendra 94.9%, Cedar 99.7%, Langya 97.4%, Mojiang 93.3%); between groups it is 78.5% for Nipah&ndash;Hendra, 27&ndash;31% for Cedar and Ghana versus Nipah/Hendra, about 21% for Langya
+and Mojiang versus Nipah/Hendra, and 85.8% for Langya&ndash;Mojiang. At identities of 20&ndash;30% alignment errors are possible; L-INS-i and <code>--auto</code> agree on 99.8% of aligned residue pairs (Jaccard). The termini align poorly and are excluded by the gap rule.</p>
+<p>ModelFinder chose FLU+G4 by BIC (gamma shape 1.71; log-likelihood &minus;8286.2; 554 parsimony-informative sites) [6]. The Nipah&ndash;Hendra clade, the Cedar pair and the Langya&ndash;Mojiang
+clade each have 100/100 support, but only 7 of 14 internal branches pass the support threshold. The tree topology was identical (Robinson&ndash;Foulds distance 0) on the trimmed alignment and under LG+G4. Cedar is sister to Nipah+Hendra; Ghana
+unexpectedly joins the Langya&ndash;Mojiang group, at weak support (SH-aLRT/UFBoot 52/64). The Langya&ndash;Mojiang lineage is separated by about 3.1 substitutions per site, so
+saturation or long-branch attraction cannot be excluded, and the order of the Cedar, Ghana and Langya/Mojiang lineages is regarded as unresolved. This is a single-protein gene tree, rooted by midpoint for display, with no outgroup.</p>
+<figure style="width:88%"><img src="../results/figures/fig01_ml_tree.png" alt="&lt;b&gt;Figure 1.&lt;/b&gt; Maximum-likelihood tree of G proteins (FLU+"><figcaption><b>Figure 1.</b> Maximum-likelihood tree of G proteins (FLU+G4). Branch labels: SH-aLRT/UFBoot2; red = below the support threshold.</figcaption></figure>
+
+<figure style="width:100%"><img src="../results/figures/fig02a_alignment_overview.png" alt="&lt;b&gt;Figure 2a.&lt;/b&gt; Alignment overview (MAFFT L-INS-i): residu"><figcaption><b>Figure 2a.</b> Alignment overview (MAFFT L-INS-i): residues coloured by physico-chemical class, gaps blank, consensus track below.</figcaption></figure>
+
+
+<h3>3.2 Per-position conservation</h3>
+<p>Across the 604 analysis columns the mean species-weighted entropy is 1.46 bits (unweighted 1.30), against a ceiling of log<sub>2</sub>6 = 2.58 bits for six groups; 52 analysis columns carry a single residue type.
+</p>
+<figure style="width:100%"><img src="../results/figures/fig03_conservation_profile.png" alt="&lt;b&gt;Figure 3.&lt;/b&gt; Per-column conservation (species-weighted)."><figcaption><b>Figure 3.</b> Per-column conservation (species-weighted). Black line: 15-column rolling mean; red ticks: columns with an ephrin contact in at least one structure; grey: &gt;50% gaps, excluded.</figcaption></figure>
+
+<h3>3.3 Experimentally observed interface</h3>
+<p>All eight complexes yielded a unique G&ndash;ephrin pairing for every G chain (20 copies); other chain pairs with many atom contacts (e.g. in 4UF7 and 6PDL) were treated as crystal packing and excluded.
+Contacts per copy ranged from 30 to 40 at 4.5 Å; contact residues are more exposed on the unbound G chain than average (median relative SASA 0.30 vs 0.14). Residues often discussed as Nipah G&ndash;ephrin-B2 contacts (E501, W504, E505, Q530, E533, Y581, I588; recalled from the literature, not re-checked against the papers) are among the 2VSM contacts at the expected residue types. The contact columns lie mostly in two stretches
+(roughly columns 255&ndash;350 and 430&ndash;640) and are strongly shared across the four viruses and three receptors (Fig. 4), although which residues form the footprint differs in detail.
+Langya and Mojiang have no ephrin complex, so their contact positions would be homology inference only; they contribute to the conservation measure but not to the contact definition.</p>
+<div class="tablecap"><b>Table 1.</b> Complexes analysed. &ldquo;Map identity / SIFTS match&rdquo;: identity of the construct to the full-length reference over mapped residues, and fraction of observed residues placed where SIFTS places them.
+2VSM and 4UF7 are the highest-resolution structures; 6THG (4.07 Å) is used only as a check.</div>
+<table class="dataframe small">
+  <thead>
+    <tr style="text-align: right;">
+      <th>PDB</th>
+      <th>G protein</th>
+      <th>Ephrin</th>
+      <th>Res. (Å)</th>
+      <th>G copies</th>
+      <th>Contacts per copy</th>
+      <th>Contact columns</th>
+      <th>Map identity / SIFTS match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2VSM</td>
+      <td>Nipah</td>
+      <td>B2</td>
+      <td>1.80</td>
+      <td>1</td>
+      <td>33–33</td>
+      <td>33</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>3D12</td>
+      <td>Nipah</td>
+      <td>B3</td>
+      <td>3.00</td>
+      <td>2</td>
+      <td>34–34</td>
+      <td>34</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>2VSK</td>
+      <td>Hendra</td>
+      <td>B2</td>
+      <td>3.30</td>
+      <td>2</td>
+      <td>32–34</td>
+      <td>35</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>6PDL</td>
+      <td>Hendra</td>
+      <td>B2</td>
+      <td>2.70</td>
+      <td>4</td>
+      <td>31–34</td>
+      <td>35</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>6P7Y</td>
+      <td>Cedar</td>
+      <td>B2</td>
+      <td>2.84</td>
+      <td>2</td>
+      <td>33–34</td>
+      <td>35</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>6P7S</td>
+      <td>Cedar</td>
+      <td>B1</td>
+      <td>3.49</td>
+      <td>2</td>
+      <td>36–37</td>
+      <td>38</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>4UF7</td>
+      <td>Ghana</td>
+      <td>B2</td>
+      <td>1.70</td>
+      <td>2</td>
+      <td>32–32</td>
+      <td>32</td>
+      <td>100% / 100%</td>
+    </tr>
+    <tr>
+      <td>6THG</td>
+      <td>Cedar</td>
+      <td>B1</td>
+      <td>4.07</td>
+      <td>5</td>
+      <td>30–40</td>
+      <td>43</td>
+      <td>100% / 100%</td>
+    </tr>
+  </tbody>
+</table>
+<figure style="width:100%"><img src="../results/figures/fig04_interface_map.png" alt="&lt;b&gt;Figure 4.&lt;/b&gt; Alignment columns with a G residue within 4"><figcaption><b>Figure 4.</b> Alignment columns with a G residue within 4.5 Å of ephrin, per structure; bottom: number of structures (of 8) contacting each column. Each row is direct observation for that structure only.</figcaption></figure>
+
+<h3>3.4 Contact versus non-contact conservation</h3>
+<p>The primary comparison (51 contact columns vs 553 others) gave a mean entropy of 1.372 vs 1.473 bits, a difference of -0.101 bits
+(95% block-bootstrap CI -0.275 to +0.060; permutation p = 0.17). <b>The primary hypothesis is therefore not supported at conventional significance.</b>
+All 21 estimates, primary included, were negative (range &minus;0.02 to &minus;0.36 bits). Of the 20 secondary analyses, 2 reached p &lt; 0.05: the comparison with exposed non-contact columns
+(&minus;0.364 bits, p = 0.015; 51 vs 170 columns) and the 5.5 Å cutoff (&minus;0.175, p = 0.036); with 20 unadjusted tests about one nominal hit is expected by chance, so these are hypotheses, not findings. The head-domain control, per-virus and per-receptor
+analyses, the alternative alignment and leave-one-group-out runs agreed in sign and were not significant. A free shuffle of labels (ignoring column autocorrelation, shown for comparison only) gave p = 0.14.</p>
+<div class="tablecap"><b>Table 2.</b> All statistical analyses. H = species-weighted Shannon entropy (bits) unless stated; difference = contact &minus; comparison (negative: contact columns less variable).</div>
+<table class="dataframe small">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Analysis</th>
+      <th>n contact</th>
+      <th>n comparison</th>
+      <th>Mean H contact</th>
+      <th>Mean H comparison</th>
+      <th>Diff.</th>
+      <th>95% CI</th>
+      <th>p (1-sided)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>PRIMARY</b>: union of 8 structures, 4.5 Å vs all other columns</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.372</td>
+      <td>1.473</td>
+      <td>-0.101</td>
+      <td>-0.28 to +0.06</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <td>control: vs non-contact columns inside the contact span (head domain)</td>
+      <td>51</td>
+      <td>322</td>
+      <td>1.372</td>
+      <td>1.461</td>
+      <td>-0.089</td>
+      <td>-0.28 to +0.08</td>
+      <td>0.28</td>
+    </tr>
+    <tr>
+      <td>control: vs exposed non-contact columns (median RSA >= 0.2)</td>
+      <td>51</td>
+      <td>170</td>
+      <td>1.372</td>
+      <td>1.736</td>
+      <td>-0.364</td>
+      <td>-0.55 to -0.19</td>
+      <td>0.015</td>
+    </tr>
+    <tr>
+      <td>response: dominant-residue frequency (positive = contact more conserved)</td>
+      <td>51</td>
+      <td>553</td>
+      <td>-0.547</td>
+      <td>-0.515</td>
+      <td>-0.031</td>
+      <td>-0.09 to +0.02</td>
+      <td>0.18</td>
+    </tr>
+    <tr>
+      <td>response: unweighted entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.221</td>
+      <td>1.309</td>
+      <td>-0.088</td>
+      <td>-0.27 to +0.09</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <td>sensitivity: cutoff 4.0 Å</td>
+      <td>45</td>
+      <td>559</td>
+      <td>1.416</td>
+      <td>1.468</td>
+      <td>-0.052</td>
+      <td>-0.22 to +0.10</td>
+      <td>0.34</td>
+    </tr>
+    <tr>
+      <td>sensitivity: cutoff 5.5 Å</td>
+      <td>65</td>
+      <td>539</td>
+      <td>1.308</td>
+      <td>1.483</td>
+      <td>-0.175</td>
+      <td>-0.39 to +0.02</td>
+      <td>0.036</td>
+    </tr>
+    <tr>
+      <td>per virus: Nipah structures only</td>
+      <td>34</td>
+      <td>570</td>
+      <td>1.438</td>
+      <td>1.466</td>
+      <td>-0.028</td>
+      <td>-0.19 to +0.14</td>
+      <td>0.44</td>
+    </tr>
+    <tr>
+      <td>per virus: Hendra structures only</td>
+      <td>37</td>
+      <td>567</td>
+      <td>1.438</td>
+      <td>1.466</td>
+      <td>-0.028</td>
+      <td>-0.18 to +0.13</td>
+      <td>0.43</td>
+    </tr>
+    <tr>
+      <td>per virus: Cedar structures only</td>
+      <td>43</td>
+      <td>561</td>
+      <td>1.339</td>
+      <td>1.474</td>
+      <td>-0.134</td>
+      <td>-0.33 to +0.04</td>
+      <td>0.11</td>
+    </tr>
+    <tr>
+      <td>per virus: Ghana structures only</td>
+      <td>32</td>
+      <td>572</td>
+      <td>1.390</td>
+      <td>1.468</td>
+      <td>-0.079</td>
+      <td>-0.26 to +0.11</td>
+      <td>0.30</td>
+    </tr>
+    <tr>
+      <td>per receptor: ephrin-B2 complexes only</td>
+      <td>44</td>
+      <td>560</td>
+      <td>1.447</td>
+      <td>1.465</td>
+      <td>-0.018</td>
+      <td>-0.17 to +0.12</td>
+      <td>0.47</td>
+    </tr>
+    <tr>
+      <td>per receptor: ephrin-B3 complexes only</td>
+      <td>34</td>
+      <td>570</td>
+      <td>1.438</td>
+      <td>1.466</td>
+      <td>-0.028</td>
+      <td>-0.19 to +0.14</td>
+      <td>0.44</td>
+    </tr>
+    <tr>
+      <td>per receptor: ephrin-B1 complexes only</td>
+      <td>42</td>
+      <td>562</td>
+      <td>1.337</td>
+      <td>1.474</td>
+      <td>-0.137</td>
+      <td>-0.33 to +0.05</td>
+      <td>0.12</td>
+    </tr>
+    <tr>
+      <td>leave-out: Nipah excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.358</td>
+      <td>1.434</td>
+      <td>-0.076</td>
+      <td>-0.24 to +0.06</td>
+      <td>0.23</td>
+    </tr>
+    <tr>
+      <td>leave-out: Hendra excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.367</td>
+      <td>1.419</td>
+      <td>-0.053</td>
+      <td>-0.21 to +0.08</td>
+      <td>0.32</td>
+    </tr>
+    <tr>
+      <td>leave-out: Cedar excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.154</td>
+      <td>1.277</td>
+      <td>-0.122</td>
+      <td>-0.29 to +0.04</td>
+      <td>0.12</td>
+    </tr>
+    <tr>
+      <td>leave-out: Ghana excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.217</td>
+      <td>1.257</td>
+      <td>-0.040</td>
+      <td>-0.24 to +0.13</td>
+      <td>0.36</td>
+    </tr>
+    <tr>
+      <td>leave-out: Langya excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.293</td>
+      <td>1.439</td>
+      <td>-0.146</td>
+      <td>-0.33 to +0.03</td>
+      <td>0.086</td>
+    </tr>
+    <tr>
+      <td>leave-out: Mojiang excluded from entropy</td>
+      <td>51</td>
+      <td>553</td>
+      <td>1.322</td>
+      <td>1.436</td>
+      <td>-0.114</td>
+      <td>-0.29 to +0.06</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <td>sensitivity: MAFFT --auto alignment</td>
+      <td>51</td>
+      <td>552</td>
+      <td>1.372</td>
+      <td>1.471</td>
+      <td>-0.099</td>
+      <td>-0.28 to +0.06</td>
+      <td>0.17</td>
+    </tr>
+  </tbody>
+</table>
+<figure style="width:100%"><img src="../results/figures/fig05_contact_vs_noncontact.png" alt="&lt;b&gt;Figure 5.&lt;/b&gt; (A) Column entropy by group (bar = mean). ("><figcaption><b>Figure 5.</b> (A) Column entropy by group (bar = mean). (B) Effect size with 95% block-bootstrap CI for the primary analysis, controls and sensitivity runs.</figcaption></figure>
+
+<h3>3.5 Lineage-level view</h3>
+<p>Hendra G is 60&ndash;100% identical to Nipah G in most 12-column windows, whereas the other lineages are mostly below 40% identical (Fig. 6); a few windows are conserved across all lineages (a visual reading of the figure, not a test). The contrast
+shows how much of the conservation signal comes from the close Nipah&ndash;Hendra pair.</p>
+<figure style="width:100%"><img src="../results/figures/fig06_conservation_heatmap.png" alt="&lt;b&gt;Figure 6.&lt;/b&gt; Windowed identity of each G protein to Nipa"><figcaption><b>Figure 6.</b> Windowed identity of each G protein to Nipah_01 (12-column windows).</figcaption></figure>
+
+<h2>4. Discussion</h2>
+<p>In these data the ephrin-contact columns of G are, on average, slightly less variable than other columns, but the difference is small relative to its uncertainty. Two features of the
+data make a sharper answer unlikely. First, six lineages, one with a single sequence and two (Langya, Mojiang) with no structure, cap entropy at 2.58 bits and
+produce many columns with identical values, so power is low; the sequences were also chosen for divergence. Second, the contact set contains both invariant and highly variable columns (entropy up to about 2.2 bits), so its mean is only modestly shifted. That contact columns look more conserved than comparable exposed surface (p = 0.015, unadjusted) is
+compatible with the interface experiencing some constraint, but it is also compatible with the choice of comparison set, with the unadjusted multiple testing, or with the shared
+structural fold; we cannot distinguish these explanations here and we did not run a codon-based or site-model analysis, so no claim of purifying or positive selection is made.</p>
+<p>The result is not in conflict with earlier structural reports. The observation that Ghana virus G binds ephrin-B2 in a mode that is conserved with Nipah and Hendra despite low overall identity [14], and that Cedar G uses
+a distinct region for ephrin-B1 while keeping a general mode of ephrin-B2 recognition [13, 17], fit with the strong sharing of contact columns across viruses in Fig. 4 &mdash; but that sharing is partly built in, because the contact columns are defined
+from structures of those very viruses and the alignment places homologous positions in one column. Langya and Mojiang G, for which no ephrin binding was detected [4, 8, 22], remain in the conservation measure; whether their sequences at the contact columns are
+compatible with ephrin binding is not something this study can tell.</p>
+<h3>Limitations</h3>
+<ul>
+<li>Sample: 17 sequences, six groups, chosen to maximise divergence; Ghana has a single sequence. Columns are not independent replicates and lineages share ancestry; permutation and block bootstrap address autocorrelation, not phylogeny.</li>
+<li>Alignment at 20&ndash;30% identity may be locally wrong, and saturation affects the deep branches.</li>
+<li>Contacts are geometric, from crystal structures (resolutions 1.7&ndash;4.07 Å); they do not measure binding energy. Packing contacts were excluded heuristically.</li>
+<li>All eight structures are of four viruses (Nipah 2, Hendra 2, Cedar 3, Ghana 1), so Cedar is over-represented and 6P7S and 6THG are two Cedar&ndash;ephrin-B1 entries; Langya and Mojiang contribute no contact data.</li>
+<li>Secondary analyses are unadjusted; the choice of the &ldquo;exposed non-contact&rdquo; control was made before testing as a control, but was not designated primary.</li>
+<li>Literature assessed from abstracts and a single database; novelty is not claimed. The tree is a gene tree and is not interpreted as species history.</li>
+</ul>
+<h3>Further work</h3>
+<p>Codon-based site models (e.g. dN/dS) on a larger and more deliberately designed sample, including additional henipavirus G sequences and further structures; weighting contacts by interface area or energetics;
+and an independent structural comparison of Langya and Mojiang G against the ephrin-binding region.</p>
+
+<h2>5. Conclusion</h2>
+<p>Ephrin-contact columns of henipavirus G are not demonstrably more conserved than the rest of the protein in this small, divergence-biased sample (difference -0.10 bits, p = 0.17); the consistent direction of all estimates and the nominal advantage over other exposed
+columns justify a larger, codon-aware follow-up, not a conclusion.</p>
+
+<h2>Data and code availability</h2>
+<p>Repository layout, scripts, tables and audits are in the project folder (<code>henipavirus-evolutionary-study/</code>); no public repository has been created. All sequences are NCBI records and all structures are RCSB entries identified in Appendices A and Table 2.</p>
+
+<h2>References</h2>
+<ol class="refs"><li>Berman H (2000). The Protein Data Bank. <i>Nucleic Acids Research</i> 28:235-242. doi:10.1093/nar/28.1.235</li><li>Bowden TA, Aricescu AR, Gilbert RJ, Grimes JM, Jones EY, Stuart DI. (2008). Structural basis of Nipah and Hendra virus attachment to their cell-surface receptor ephrin-B2. <i>Nature structural &amp; molecular biology</i>. doi:10.1038/nsmb.1435</li><li>Bowden TA, Crispin M, Harvey DJ, Aricescu AR, Grimes JM, Jones EY, Stuart DI. (2008). Crystal structure and carbohydrate analysis of Nipah virus attachment glycoprotein: a template for antiviral and vaccine design. <i>Journal of virology</i>. doi:10.1128/jvi.01344-08</li><li>Cheliout Da Silva S, Yan L, Dang HV, Xu K, Epstein JH, Veesler D, Broder CC. (2021). Functional Analysis of the Fusion and Attachment Glycoproteins of Mojiang Henipavirus. <i>Viruses</i>. doi:10.3390/v13030517</li><li>Cock P; Antao T; Chang J et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. <i>Bioinformatics</i> 25:1422-1423. doi:10.1093/bioinformatics/btp163</li><li>Dang C; Le Q; Gascuel O et al. (2010). FLU, an amino acid substitution model for influenza proteins. <i>BMC Evolutionary Biology</i> 10:99. doi:10.1186/1471-2148-10-99</li><li>Guindon S; Dufayard J; Lefort V et al. (2010). New Algorithms and Methods to Estimate Maximum-Likelihood Phylogenies: Assessing the Performance of PhyML 3.0. <i>Systematic Biology</i> 59:307-321. doi:10.1093/sysbio/syq010</li><li>Guo Y, Wu S, Li W, Yang H, Shi T, Ju B, Zhang Z, Yan R. (2024). The cryo-EM structure of homotetrameric attachment glycoprotein from langya henipavirus. <i>Nature communications</i>. doi:10.1038/s41467-024-45202-5</li><li>Hoang D; Chernomor O; von Haeseler A et al. (2017). UFBoot2: Improving the Ultrafast Bootstrap Approximation. <i>Molecular Biology and Evolution</i> 35:518-522. doi:10.1093/molbev/msx281</li><li>Kalyaanamoorthy S; Minh B; Wong T et al. (2017). ModelFinder: fast model selection for accurate phylogenetic estimates. <i>Nature Methods</i> 14:587-589. doi:10.1038/nmeth.4285</li><li>Kane Y, Nalikka B, Tendu A, Omondi V, Bienes KM, Padane A, Duong V, Berthet N, Wong G. (2025). Genetic Diversity and Geographic Spread of Henipaviruses. <i>Emerging infectious diseases</i>. doi:10.3201/eid3103.241134</li><li>Katoh K; Standley D (2013). MAFFT Multiple Sequence Alignment Software Version 7: Improvements in Performance and Usability. <i>Molecular Biology and Evolution</i> 30:772-780. doi:10.1093/molbev/mst010</li><li>Laing ED, Navaratnarajah CK, Cheliout Da Silva S, Petzing SR, Xu Y, Sterling SL, Marsh GA, Wang LF, Amaya M, Nikolov DB, Cattaneo R, Broder CC, Xu K. (2019). Structural and functional analyses reveal promiscuous and species specific use of ephrin receptors by Cedar virus. <i>Proceedings of the National Academy of Sciences of the United States of America</i>. doi:10.1073/pnas.1911773116</li><li>Lee B, Pernet O, Ahmed AA, Zeltina A, Beaty SM, Bowden TA. (2015). Molecular recognition of human ephrinB2 cell surface receptor by an emergent African henipavirus. <i>Proceedings of the National Academy of Sciences of the United States of America</i>. doi:10.1073/pnas.1501690112</li><li>Minh B; Schmidt H; Chernomor O et al. (2020). IQ-TREE 2: New Models and Efficient Methods for Phylogenetic Inference in the Genomic Era. <i>Molecular Biology and Evolution</i> 37:1530-1534. doi:10.1093/molbev/msaa015</li><li>Narayanan KK, Amaya M, Tsang N, Yin R, Jays A, Broder CC, Shukla D, Procko E. (2023). Sequence basis for selectivity of ephrin-B2 ligand for Eph receptors and pathogenic henipavirus G glycoproteins. <i>Journal of virology</i>. doi:10.1128/jvi.00621-23</li><li>Pryce R, Azarm K, Rissanen I, Harlos K, Bowden TA, Lee B. (2020). A key region of molecular specificity orchestrates unique ephrin-B1 utilization by Cedar virus. <i>Life science alliance</i>. doi:10.26508/lsa.201900578</li><li>Shrake A; Rupley J (1973). Environment and exposure to solvent of protein atoms. Lysozyme and insulin. <i>Journal of Molecular Biology</i> 79:351-371. doi:10.1016/0022-2836(73)90011-9</li><li>Tien M; Meyer A; Sydykova D et al. (2013). Maximum Allowed Solvent Accessibilites of Residues in Proteins. <i>PLoS ONE</i> 8:e80635. doi:10.1371/journal.pone.0080635</li><li>Velankar S; Dana J; Jacobsen J et al. (2012). SIFTS: Structure Integration with Function, Taxonomy and Sequences resource. <i>Nucleic Acids Research</i> 41:D483-D489. doi:10.1093/nar/gks1258</li><li>Virtanen P; Gommers R; Oliphant T et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. <i>Nature Methods</i> 17:261-272. doi:10.1038/s41592-019-0686-2</li><li>Wang C, Li M, Wang Y, Ding Q, Fan S, Lan J. (2024). Structural insights into the Langya virus attachment glycoprotein. <i>Structure (London, England : 1993)</i>. doi:10.1016/j.str.2024.05.003</li><li>Xu K, Chan YP, Rajashankar KR, Khetawat D, Yan L, Kolev MV, Broder CC, Nikolov DB. (2012). New insights into the Hendra virus attachment and entry process from structures of the virus G glycoprotein and its complex with Ephrin-B2. <i>PloS one</i>. doi:10.1371/journal.pone.0048742</li><li>Xu K, Rajashankar KR, Chan YP, Himanen JP, Broder CC, Nikolov DB. (2008). Host cell recognition by the henipaviruses: crystal structures of the Nipah G attachment glycoprotein and its complex with ephrin-B3. <i>Proceedings of the National Academy of Sciences of the United States of America</i>. doi:10.1073/pnas.0804797105</li></ol>
+
+<h2>Appendix A. Curated sequences</h2>
+<table class="dataframe small">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ID</th>
+      <th>Protein</th>
+      <th>Genome</th>
+      <th>Length (aa)</th>
+      <th>Country</th>
+      <th>Year</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nipah_01</td>
+      <td>AAK29088.1</td>
+      <td>AF212302.2</td>
+      <td>602</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Nipah_02</td>
+      <td>QDJ04463.1</td>
+      <td>MK801755.1</td>
+      <td>602</td>
+      <td>Cambodia</td>
+      <td>2003</td>
+    </tr>
+    <tr>
+      <td>Nipah_03</td>
+      <td>WVH15786.1</td>
+      <td>OR820507.1</td>
+      <td>602</td>
+      <td>India: Kerala, Kozhikode</td>
+      <td>2023</td>
+    </tr>
+    <tr>
+      <td>Nipah_04</td>
+      <td>XZE11515.1</td>
+      <td>PX130164.1</td>
+      <td>602</td>
+      <td>Bangladesh: Pabna</td>
+      <td>2025</td>
+    </tr>
+    <tr>
+      <td>Nipah_05</td>
+      <td>YCA87200.1</td>
+      <td>PX311054.1</td>
+      <td>602</td>
+      <td>India: UP State</td>
+      <td>2024</td>
+    </tr>
+    <tr>
+      <td>Hendra_01</td>
+      <td>AAC83193.2</td>
+      <td>AF017149.3</td>
+      <td>604</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Hendra_02</td>
+      <td>UCY33670.1</td>
+      <td>MZ229746.1</td>
+      <td>603</td>
+      <td>Australia</td>
+      <td>2020</td>
+    </tr>
+    <tr>
+      <td>Hendra_03</td>
+      <td>UCY33679.1</td>
+      <td>MZ229747.1</td>
+      <td>603</td>
+      <td>Australia</td>
+      <td>2020</td>
+    </tr>
+    <tr>
+      <td>Hendra_04</td>
+      <td>XWJ59370.1</td>
+      <td>PV730208.1</td>
+      <td>604</td>
+      <td>Australia</td>
+      <td>2018</td>
+    </tr>
+    <tr>
+      <td>Cedar_01</td>
+      <td>AFP87279.1</td>
+      <td>JQ001776.1</td>
+      <td>622</td>
+      <td>Australia</td>
+      <td>2009</td>
+    </tr>
+    <tr>
+      <td>Cedar_02</td>
+      <td>AJP33320.1</td>
+      <td>KP271122.1</td>
+      <td>622</td>
+      <td>Australia</td>
+      <td>2010</td>
+    </tr>
+    <tr>
+      <td>Ghana_01</td>
+      <td>AFH96011.1</td>
+      <td>HQ660129.1</td>
+      <td>632</td>
+      <td>Ghana</td>
+      <td>2009</td>
+    </tr>
+    <tr>
+      <td>Langya_01</td>
+      <td>XLS83367.1</td>
+      <td>PQ641427.1</td>
+      <td>624</td>
+      <td>South Korea</td>
+      <td>2023</td>
+    </tr>
+    <tr>
+      <td>Langya_02</td>
+      <td>XLS83387.1</td>
+      <td>PQ641429.1</td>
+      <td>624</td>
+      <td>South Korea</td>
+      <td>2023</td>
+    </tr>
+    <tr>
+      <td>Langya_03</td>
+      <td>YP_013034397.1</td>
+      <td>NC_117268.1</td>
+      <td>624</td>
+      <td>China</td>
+      <td>2018</td>
+    </tr>
+    <tr>
+      <td>Mojiang_01</td>
+      <td>AHM23777.1</td>
+      <td>KF278639.1</td>
+      <td>625</td>
+      <td>China</td>
+      <td>2012</td>
+    </tr>
+    <tr>
+      <td>Mojiang_02</td>
+      <td>XXL23933.1</td>
+      <td>PQ421761.1</td>
+      <td>625</td>
+      <td>China: Yunnan Province</td>
+      <td>2015</td>
+    </tr>
+  </tbody>
+</table>
+<p class="small">Excluded as identical to a retained sequence: Cedar_03 (YP_009094086.1), Ghana_02 (YP_009091838.1), Mojiang_03 (YP_009094095.1). Country and year are blank where the source record gives none.</p>
+<h2>Appendix B. Deviations from the original brief</h2>
+<ul class="small">
+<li>3D11 is unbound Nipah G; the Nipah G&ndash;ephrin-B3 complex is 3D12. 2VSK (Hendra, ephrin-B2) and 4UF7 (Ghana, ephrin-B2) were added; 9DVD was excluded (unpublished, Fab complex).</li>
+<li>PyMOL not used; contacts computed with own parser and SciPy; Biopython structure and SeqIO modules unavailable on the analysis PC.</li>
+<li>Langya and Mojiang found via their own taxids; the ambiguity-eligibility rule was added after inspecting a first selection.</li>
+</ul>
+</body></html>

@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Third-party binaries — retrieved by scripts/fetch_tools.py, not version-controlled
+tools/
+
+# Large raw downloads: provenance is kept, bytes are not
+data/raw/*.gb
+data/raw/*.gbk
+structures/*.cif
+structures/*.pdb
+
+# IQ-TREE intermediate state
+results/trees/*.ckp.gz
+results/trees/*.model.gz
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Local project notes (not published)
+CLAUDE.md
+work.md

@@ -1,0 +1,63 @@
+pdb_id,viral_chain,receptor_chain,atom_pairs_within_4.5A,classification
+2VSM,A,B,529,interface (partner)
+3D12,A,B,507,interface (partner)
+3D12,A,E,0,crystal contact / none
+3D12,D,B,0,crystal contact / none
+3D12,D,E,498,interface (partner)
+2VSK,A,B,427,interface (partner)
+2VSK,A,D,0,crystal contact / none
+2VSK,C,B,13,crystal contact / none
+2VSK,C,D,413,interface (partner)
+6PDL,A,B,456,interface (partner)
+6PDL,A,D,0,crystal contact / none
+6PDL,A,F,28,crystal contact / none
+6PDL,A,H,0,crystal contact / none
+6PDL,C,B,6,crystal contact / none
+6PDL,C,D,446,interface (partner)
+6PDL,C,F,0,crystal contact / none
+6PDL,C,H,153,crystal contact / none
+6PDL,E,B,0,crystal contact / none
+6PDL,E,D,0,crystal contact / none
+6PDL,E,F,461,interface (partner)
+6PDL,E,H,0,crystal contact / none
+6PDL,G,B,0,crystal contact / none
+6PDL,G,D,0,crystal contact / none
+6PDL,G,F,0,crystal contact / none
+6PDL,G,H,436,interface (partner)
+6P7Y,A,B,407,interface (partner)
+6P7Y,A,D,0,crystal contact / none
+6P7Y,C,B,0,crystal contact / none
+6P7Y,C,D,396,interface (partner)
+6P7S,A,B,393,interface (partner)
+6P7S,A,D,0,crystal contact / none
+6P7S,C,B,0,crystal contact / none
+6P7S,C,D,353,interface (partner)
+4UF7,A,C,198,crystal contact / none
+4UF7,A,E,390,interface (partner)
+4UF7,B,C,396,interface (partner)
+4UF7,B,E,0,crystal contact / none
+6THG,B,D,378,interface (partner)
+6THG,B,C,0,crystal contact / none
+6THG,B,F,0,crystal contact / none
+6THG,B,H,124,crystal contact / none
+6THG,B,J,0,crystal contact / none
+6THG,A,D,0,crystal contact / none
+6THG,A,C,344,interface (partner)
+6THG,A,F,0,crystal contact / none
+6THG,A,H,0,crystal contact / none
+6THG,A,J,0,crystal contact / none
+6THG,E,D,0,crystal contact / none
+6THG,E,C,0,crystal contact / none
+6THG,E,F,382,interface (partner)
+6THG,E,H,109,crystal contact / none
+6THG,E,J,0,crystal contact / none
+6THG,G,D,0,crystal contact / none
+6THG,G,C,0,crystal contact / none
+6THG,G,F,33,crystal contact / none
+6THG,G,H,397,interface (partner)
+6THG,G,J,0,crystal contact / none
+6THG,I,D,0,crystal contact / none
+6THG,I,C,0,crystal contact / none
+6THG,I,F,0,crystal contact / none
+6THG,I,H,0,crystal contact / none
+6THG,I,J,270,interface (partner)

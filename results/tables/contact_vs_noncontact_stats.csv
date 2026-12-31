@@ -1,0 +1,22 @@
+analysis,n_contact_columns,n_comparison_columns,mean_contact,mean_comparison,difference,boot95_low,boot95_high,perm_p_one_sided,n_shifts,tier
+"PRIMARY: union of 8 structures, 4.5 A, vs all other analysis columns, entropy",51,553,1.372,1.473,-0.101,-0.275,0.06,0.1664,672,primary
+control: vs non-contact columns inside the contact span (head domain),51,322,1.372,1.461,-0.089,-0.282,0.077,0.2781,657,secondary
+control: vs exposed non-contact columns (median RSA >= 0.2),51,170,1.372,1.736,-0.364,-0.55,-0.187,0.0152,590,secondary
+response: dominant-residue frequency (positive = contact more conserved),51,553,-0.547,-0.515,-0.031,-0.094,0.023,0.1783,672,secondary
+response: unweighted entropy,51,553,1.221,1.309,-0.088,-0.273,0.085,0.2021,672,secondary
+sensitivity: cutoff 4.0 A,45,559,1.416,1.468,-0.052,-0.217,0.102,0.3403,672,secondary
+sensitivity: cutoff 5.5 A,65,539,1.308,1.483,-0.175,-0.392,0.022,0.0357,672,secondary
+per virus: Nipah structures only,34,570,1.438,1.466,-0.028,-0.188,0.137,0.4354,672,secondary
+per virus: Hendra structures only,37,567,1.438,1.466,-0.028,-0.179,0.134,0.4339,672,secondary
+per virus: Cedar structures only,43,561,1.339,1.474,-0.134,-0.329,0.045,0.1114,672,secondary
+per virus: Ghana structures only,32,572,1.39,1.468,-0.079,-0.261,0.106,0.2957,672,secondary
+per receptor: ephrin-B2 complexes only,44,560,1.447,1.465,-0.018,-0.167,0.125,0.471,672,secondary
+per receptor: ephrin-B3 complexes only,34,570,1.438,1.466,-0.028,-0.188,0.141,0.4354,672,secondary
+per receptor: ephrin-B1 complexes only,42,562,1.337,1.474,-0.137,-0.334,0.051,0.1189,672,secondary
+leave-out: Nipah excluded from entropy,51,553,1.358,1.434,-0.076,-0.24,0.062,0.2273,672,secondary
+leave-out: Hendra excluded from entropy,51,553,1.367,1.419,-0.053,-0.208,0.079,0.315,672,secondary
+leave-out: Cedar excluded from entropy,51,553,1.154,1.277,-0.122,-0.289,0.036,0.1218,672,secondary
+leave-out: Ghana excluded from entropy,51,553,1.217,1.257,-0.04,-0.238,0.129,0.3581,672,secondary
+leave-out: Langya excluded from entropy,51,553,1.293,1.439,-0.146,-0.325,0.032,0.0862,672,secondary
+leave-out: Mojiang excluded from entropy,51,553,1.322,1.436,-0.114,-0.295,0.061,0.1382,672,secondary
+sensitivity: MAFFT --auto alignment,51,552,1.372,1.471,-0.099,-0.282,0.056,0.1733,674,secondary

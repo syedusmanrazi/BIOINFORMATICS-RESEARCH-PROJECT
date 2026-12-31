@@ -1,0 +1,4 @@
+seq_id,protein_accession,species,reason,represented_by,data_still_in
+Cedar_03,YP_009094086.1,Cedar,identical sequence to Cedar_01,Cedar_01,data/metadata/master_manifest.csv; data/raw/
+Ghana_02,YP_009091838.1,Ghana,identical sequence to Ghana_01,Ghana_01,data/metadata/master_manifest.csv; data/raw/
+Mojiang_03,YP_009094095.1,Mojiang,identical sequence to Mojiang_01,Mojiang_01,data/metadata/master_manifest.csv; data/raw/

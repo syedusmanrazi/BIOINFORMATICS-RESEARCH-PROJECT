@@ -1,0 +1,9 @@
+pdb_id,virus,reference_sequence,receptor,viral_chains,receptor_chains,construct_seqres_len,mapped_construct_residues,local_alignment_identity,construct_range_on_reference,observed_residues_all_viral_chains,observed_residues_unmapped,observed_residues_aa_differs_from_reference,fraction_author_number_equals_mapped_position,fraction_sifts_offset_equals_mapped_position
+2VSM,Nipah,Nipah_01,ephrin-B2,A,B,416,415,1.0,188-602,413,1,0,0.9976,1.0
+3D12,Nipah,Nipah_01,ephrin-B3,A;D,B;E,428,427,1.0,176-602,856,2,0,0.9977,1.0
+2VSK,Hendra,Hendra_01,ephrin-B2,A;C,B;D,416,416,1.0,188-603,799,0,0,1.0,1.0
+6PDL,Hendra,Hendra_01,ephrin-B2,A;C;E;G,B;D;F;H,441,434,1.0,171-604,1678,0,0,1.0,1.0
+6P7Y,Cedar,Cedar_01,ephrin-B2,A;C,B;D,430,430,1.0,193-622,860,0,0,1.0,1.0
+6P7S,Cedar,Cedar_01,ephrin-B1,A;C,B;D,429,429,1.0,194-622,830,0,0,1.0,1.0
+4UF7,Ghana,Ghana_01,ephrin-B2,A;B,C;E,454,434,1.0,199-632,829,0,0,1.0,1.0
+6THG,Cedar,Cedar_01,ephrin-B1,B;A;E;G;I,D;C;F;H;J,426,414,1.0,209-622,2084,18,0,0.9914,1.0

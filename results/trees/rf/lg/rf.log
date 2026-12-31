@@ -1,0 +1,20 @@
+IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025
+Developed by Bui Quang Minh, Nguyen Lam Tung, Olga Chernomor, Heiko Schmidt,
+Dominik Schrempf, Michael Woodhams, Ly Trong Nhan, Thomas Wong
+
+Host:    Jarvis (AVX2, FMA3, 7 GB RAM)
+Command: <repo>\tools\iqtree2\iqtree-2.4.0-Windows\bin\iqtree2.exe -t a.tre --tree-dist b.tre --prefix rf -redo
+Seed:    801969 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Thu Dec 31 23:06:37 2026
+Kernel:  AVX+FMA - 1 threads (12 CPU cores detected)
+
+HINT: Use -nt option to specify number of threads because your CPU has 12 cores!
+HINT: -nt AUTO will automatically determine the best number of threads to use.
+
+Reading tree(s) file a.tre ...
+1 tree(s) loaded (0 rooted and 1 unrooted)
+Reading tree(s) file b.tre ...
+1 tree(s) loaded (0 rooted and 1 unrooted)
+Computing Robinson-Foulds distances between two sets of trees
+Robinson-Foulds distances printed to rf.rfdist
+Date and Time: Thu Dec 31 23:06:37 2026

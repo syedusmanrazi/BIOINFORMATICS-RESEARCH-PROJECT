@@ -1,0 +1,37 @@
+ENVIRONMENT SPECIFICATION
+henipavirus-evolutionary-study
+Captured: 2027-01-01T00:15:03+05:00
+
+PLATFORM
+  system        : Windows 11 (10.0.26300)
+  machine       : AMD64
+  python        : 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+  executable    : <repo>\.venv\Scripts\python.exe
+
+PYTHON PACKAGES
+  biopython     : 1.89
+  pandas        : 3.1.2
+  numpy         : 2.6.0
+  scipy         : 1.18.1
+  matplotlib    : 3.11.2
+  seaborn       : 0.13.2
+  plotly        : 7.3.0
+  requests      : 2.34.2
+  statsmodels   : 0.15.0
+  logomaker     : 0.8.7
+  py3Dmol       : 3.0.0
+  streamlit     : 1.69.0
+
+EXTERNAL TOOLS
+  MAFFT: v7.526 (2024/Apr/26)
+    path: <repo>\tools\mafft\mafft-win\mafft.bat
+  IQ-TREE 2: IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025
+    path: <repo>\tools\iqtree2\iqtree-2.4.0-Windows\bin\iqtree2.exe
+
+PYMOL
+  Not installed and not used. Heavy-atom interface contacts are
+  computed with Bio.PDB.NeighborSearch; structures are rendered with py3Dmol.
+
+git: git version 2.56.1.windows.2
+
+Node.js: v26.15.1
