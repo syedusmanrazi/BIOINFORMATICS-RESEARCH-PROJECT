@@ -14,7 +14,9 @@ apply = "--apply" in sys.argv
 SKIP = {".venv", "tools", "structures", ".git", "__pycache__"}
 repo = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+" + USER + r"[\\/]+Desktop[\\/]+claude skills[\\/]+" + re.escape(ROOT.name), re.I)
 home = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+" + USER, re.I)
-loose = re.compile(USER, re.I)
+# The Windows account name is a prefix of the owner's public GitHub handle (syedusmanrazi), which
+# belongs in the repository. Only flag the bare name, not a longer identifier that contains it.
+loose = re.compile(r"(?<![A-Za-z0-9])" + USER + r"(?![A-Za-z0-9])", re.I)
 hits, binary_hits = {}, []
 for f in ROOT.rglob("*"):
     if not f.is_file() or any(part in SKIP for part in f.relative_to(ROOT).parts) or f.name == Path(__file__).name:
