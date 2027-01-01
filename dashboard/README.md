@@ -1,5 +1,9 @@
 # Dashboard
 
+> The published dashboard is the static build in [`../web/`](../web/), live at
+> <https://henipavirus-g-conservation.vercel.app>. This Streamlit app is the local one: it reads the
+> same files in `results/`, needs no build step, and is what the analysis was explored in.
+
 Interactive view of the results. All content is read from `results/` and `data/`; nothing is hard-coded.
 
 ```powershell

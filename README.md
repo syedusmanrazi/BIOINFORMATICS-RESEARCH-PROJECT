@@ -8,11 +8,10 @@
 ![Tests](https://img.shields.io/badge/tests-9%20passing-2EA44F)
 ![Phylogenetics](https://img.shields.io/badge/MAFFT%20%C2%B7%20IQ--TREE%202-bioinformatics-0072B2)
 [![Live dashboard](https://img.shields.io/badge/dashboard-live-0072B2)](https://henipavirus-g-conservation.vercel.app)
-![Streamlit](https://img.shields.io/badge/local%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 ![Status](https://img.shields.io/badge/status-complete%20%C2%B7%20not%20peer%20reviewed-orange)
 
-**[Live dashboard](https://henipavirus-g-conservation.vercel.app)** · [Report (PDF)](report/report.pdf) · [Poster (PDF)](poster/poster.pdf) · [Figures](results/figures/) · [Phase audits](results/audits/) · [Dashboard](#interactive-dashboard)
+**[Open the dashboard](https://henipavirus-g-conservation.vercel.app)** · [Report (PDF)](report/report.pdf) · [Poster (PDF)](poster/poster.pdf) · [Figures](results/figures/) · [Phase audits](results/audits/)
 
 </div>
 
@@ -50,7 +49,7 @@ or infectivity, and no selection analysis was run.
 | 10-page report with 24 verified references | [`report/report.pdf`](report/report.pdf) |
 | A1 scientific poster | [`poster/poster.pdf`](poster/poster.pdf) |
 | 7 publication-quality figure panels + captions | [`results/figures/`](results/figures/) |
-| Interactive dashboard, [live](https://henipavirus-g-conservation.vercel.app) and as a local Streamlit app | [`web/`](web/), [`dashboard/`](dashboard/) |
+| Interactive dashboard, [live](https://henipavirus-g-conservation.vercel.app) | [`web/`](web/) |
 | 7 executed notebooks (one per pipeline stage) | [`notebooks/`](notebooks/) |
 | One written audit per project phase + final QC checklist | [`results/audits/`](results/audits/) |
 | Unit and smoke tests | [`tests/`](tests/) |
@@ -108,30 +107,44 @@ table above; the first stage needs network access to NCBI). All results in the r
 primary statistic was reproduced. It has not been tested on Windows. MAFFT and IQ-TREE are external binaries (`fetch_tools.py`, or
 `mafft` / `iqtree` from bioconda).
 
-### Interactive dashboard
+### The dashboard
 
-A static build of the dashboard is hosted at **<https://henipavirus-g-conservation.vercel.app>** (same sections, same
-numbers, built by `scripts/build_static_site.py`; see [`web/`](web/)). To run the full Streamlit app locally instead,
-start it and open the address Streamlit prints (by default <http://localhost:8501>):
+**<https://henipavirus-g-conservation.vercel.app>** — seven sections: overview, sequences, conservation explorer
+(weighting, metric, residue numbering of a chosen reference), phylogeny, structures with a 3D viewer of the contact
+residues at 4.0 / 4.5 / 5.5 A, statistics, and methods with the phase audits.
+
+<table>
+<tr><td><img src="docs/img/dashboard_overview.png" alt="Dashboard overview page"></td></tr>
+<tr><td><img src="docs/img/dashboard_structures.png" alt="Dashboard structures page with the 3D viewer"></td></tr>
+</table>
+
+Every value on it is written straight from the files in `results/` by `scripts/build_static_site.py`, so the dashboard
+cannot drift from the analysis; the numbers were checked against the source tables before it went up. Plotly, 3Dmol.js
+and marked are bundled with the page rather than loaded from a CDN, so nothing third-party loads at runtime. Rebuild and
+redeploy with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_static_site.py
+```
+
+```powershell
+vercel deploy web --prod --archive=tgz
+```
+
+The same dashboard also exists as a **Streamlit app** in [`dashboard/`](dashboard/), which is what the analysis was
+explored in. It reads the same files and needs no build step. Fetch the structures once for its 3D viewer, then run it:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\download_structures.py
+```
+
+```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard\app.py
 ```
 
-<table>
-<tr>
-<td><img src="docs/img/dashboard_overview.png" alt="Dashboard overview page"></td>
-</tr>
-<tr>
-<td><img src="docs/img/dashboard_structures.png" alt="Dashboard structures page with the 3D viewer"></td>
-</tr>
-</table>
-
-Seven sections: overview, sequences, conservation explorer (weighting, metric, residue numbering of a chosen reference),
-phylogeny, structures (3D viewer with contact residues at 4.0 / 4.5 / 5.5 A), statistics, and methods with the phase audits.
-Every figure is read from `results/`, so the dashboard cannot drift from the analysis. The 3D viewer needs the structure files
-and loads 3Dmol.js from a CDN; everything else works offline.
+Why both exist: Streamlit cannot be hosted on Vercel, whose Python runtime serves ASGI and WSGI functions, while
+Streamlit needs a process that stays up with an open WebSocket. Hence the static build in [`web/`](web/) for the web,
+and the Streamlit app for local work.
 
 ## Methods in brief
 
