@@ -7,11 +7,12 @@
 ![Python](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-9%20passing-2EA44F)
 ![Phylogenetics](https://img.shields.io/badge/MAFFT%20%C2%B7%20IQ--TREE%202-bioinformatics-0072B2)
-![Dashboard](https://img.shields.io/badge/dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+[![Live dashboard](https://img.shields.io/badge/dashboard-live-0072B2)](https://henipavirus-g-conservation.vercel.app)
+![Streamlit](https://img.shields.io/badge/local%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 ![Status](https://img.shields.io/badge/status-complete%20%C2%B7%20not%20peer%20reviewed-orange)
 
-[Report (PDF)](report/report.pdf) · [Poster (PDF)](poster/poster.pdf) · [Figures](results/figures/) · [Phase audits](results/audits/) · [Dashboard](#interactive-dashboard)
+**[Live dashboard](https://henipavirus-g-conservation.vercel.app)** · [Report (PDF)](report/report.pdf) · [Poster (PDF)](poster/poster.pdf) · [Figures](results/figures/) · [Phase audits](results/audits/) · [Dashboard](#interactive-dashboard)
 
 </div>
 
@@ -49,7 +50,7 @@ or infectivity, and no selection analysis was run.
 | 10-page report with 24 verified references | [`report/report.pdf`](report/report.pdf) |
 | A1 scientific poster | [`poster/poster.pdf`](poster/poster.pdf) |
 | 7 publication-quality figure panels + captions | [`results/figures/`](results/figures/) |
-| Interactive Streamlit dashboard | [`dashboard/`](dashboard/) |
+| Interactive dashboard, [live](https://henipavirus-g-conservation.vercel.app) and as a local Streamlit app | [`web/`](web/), [`dashboard/`](dashboard/) |
 | 7 executed notebooks (one per pipeline stage) | [`notebooks/`](notebooks/) |
 | One written audit per project phase + final QC checklist | [`results/audits/`](results/audits/) |
 | Unit and smoke tests | [`tests/`](tests/) |
@@ -109,8 +110,9 @@ primary statistic was reproduced. It has not been tested on Windows. MAFFT and I
 
 ### Interactive dashboard
 
-The dashboard runs **locally** — there is no hosted version, so these screenshots are what it looks like. Start it and open
-the address Streamlit prints (by default <http://localhost:8501>):
+A static build of the dashboard is hosted at **<https://henipavirus-g-conservation.vercel.app>** (same sections, same
+numbers, built by `scripts/build_static_site.py`; see [`web/`](web/)). To run the full Streamlit app locally instead,
+start it and open the address Streamlit prints (by default <http://localhost:8501>):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\download_structures.py
