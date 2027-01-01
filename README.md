@@ -56,33 +56,38 @@ or infectivity, and no selection analysis was run.
 
 <table>
 <tr>
-<td width="50%"><img src="results/figures/fig04_interface_map.png" alt="Interface map"><br><sub><b>Fig. 4</b> Ephrin-contact columns in 8 crystal structures, mapped onto the alignment.</sub></td>
-<td width="50%"><img src="results/figures/fig01_ml_tree.png" alt="Maximum-likelihood tree"><br><sub><b>Fig. 1</b> Maximum-likelihood tree of G proteins (FLU+G4; midpoint-rooted for display).</sub></td>
+<td width="50%" valign="top"><img src="results/figures/fig04_interface_map.png" width="100%" alt="Interface map"><br><sub><b>Fig. 4</b> Ephrin-contact columns in 8 crystal structures, mapped onto the alignment.</sub></td>
+<td width="50%" valign="top"><img src="results/figures/fig01_ml_tree.png" width="100%" alt="Maximum-likelihood tree"><br><sub><b>Fig. 1</b> Maximum-likelihood tree of G proteins (FLU+G4; midpoint-rooted for display).</sub></td>
 </tr>
 </table>
 
 ## Pipeline at a glance
 
-```
-NCBI Protein / Nucleotide ──► 20 verified G proteins ──► QC ──► 17 curated sequences
-                                                                  │
-                      MAFFT L-INS-i ◄─────────────────────────────┘
-                           │
-                           ├──► IQ-TREE 2 (ModelFinder, UFBoot2, SH-aLRT) ──► Fig. 1
-                           └──► per-column entropy (species-weighted)      ──► Figs. 3, 6
-RCSB PDB (8 complexes) ──► own mmCIF parser + SciPy, 4.5 Å contacts, SIFTS-checked mapping ──► Fig. 4
-                           └──────────────► permutation + block-bootstrap statistics ────────► Fig. 5
+```mermaid
+flowchart TD
+    A["NCBI Protein / Nucleotide<br/>3,194 records screened"] --> B["20 verified G proteins<br/>each checked against its genome CDS"]
+    B --> C["Sequence QC<br/>17 curated sequences"]
+    C --> D["MAFFT L-INS-i<br/>672 columns, 604 usable"]
+    D --> E["IQ-TREE 2<br/>ModelFinder, UFBoot2, SH-aLRT"]
+    D --> F["Per-column Shannon entropy<br/>species-weighted"]
+    G["RCSB PDB<br/>8 ephrin complexes"] --> H["Own mmCIF parser + SciPy<br/>contacts at 4.5 A, mapping checked vs SIFTS"]
+    F --> I["Permutation test + block bootstrap<br/>contact vs non-contact columns"]
+    H --> I
+    E --> J["Figure 1: tree"]
+    F --> K["Figures 3 and 6: conservation"]
+    H --> L["Figure 4: interface map"]
+    I --> M["Figure 5: primary result"]
 ```
 
 | Stage | Script | Main output |
 |---|---|---|
-| Discovery, selection, verification | `discover_g_proteins.py`, `select_sequences.py`, `build_manifest.py` | `data/metadata/master_manifest.csv` |
-| Sequence QC | `qc_sequences.py` | `data/curated/g_proteins_curated.fasta`, `qc_exclusions.csv` |
-| Alignment | `align_g.py` | `data/curated/g_alignment.fasta` |
-| Phylogeny | `phylo_g.py` | `results/trees/g_protein_ml.treefile` |
-| Conservation | `conservation_g.py` | `results/tables/per_position_conservation.csv` |
-| Structures | `download_structures.py`, `structural_analysis.py` | `results/tables/interface_residues_all.csv` |
-| Statistics | `stats_g.py` | `results/tables/contact_vs_noncontact_stats.csv` |
+| Discovery and verification | `discover_g_proteins.py`, `select_sequences.py`, `build_manifest.py` | `master_manifest.csv` |
+| Sequence QC | `qc_sequences.py` | `g_proteins_curated.fasta` |
+| Alignment | `align_g.py` | `g_alignment.fasta` |
+| Phylogeny | `phylo_g.py` | `g_protein_ml.treefile` |
+| Conservation | `conservation_g.py` | `per_position_conservation.csv` |
+| Structures | `download_structures.py`, `structural_analysis.py` | `interface_residues_all.csv` |
+| Statistics | `stats_g.py` | `contact_vs_noncontact_stats.csv` |
 | Report, poster, notebooks | `build_report.py`, `build_poster.py`, `make_notebooks.py` | `report/`, `poster/`, `notebooks/` |
 
 ## Quick start
@@ -104,13 +109,27 @@ primary statistic was reproduced. It has not been tested on Windows. MAFFT and I
 
 ### Interactive dashboard
 
+The dashboard runs **locally** — there is no hosted version, so these screenshots are what it looks like. Start it and open
+the address Streamlit prints (by default <http://localhost:8501>):
+
 ```powershell
-.\.venv\Scripts\python.exe scripts\download_structures.py          # only for the 3D viewer
+.\.venv\Scripts\python.exe scripts\download_structures.py
 .\.venv\Scripts\python.exe -m streamlit run dashboard\app.py
 ```
 
-Sections: overview, sequences, conservation explorer (weighting, metric, residue numbering of a chosen reference), phylogeny,
-3D structures (contact residues at 4.0 / 4.5 / 5.5 Å), statistics, methods and audits. The 3D viewer loads 3Dmol.js from a CDN.
+<table>
+<tr>
+<td><img src="docs/img/dashboard_overview.png" alt="Dashboard overview page"></td>
+</tr>
+<tr>
+<td><img src="docs/img/dashboard_structures.png" alt="Dashboard structures page with the 3D viewer"></td>
+</tr>
+</table>
+
+Seven sections: overview, sequences, conservation explorer (weighting, metric, residue numbering of a chosen reference),
+phylogeny, structures (3D viewer with contact residues at 4.0 / 4.5 / 5.5 A), statistics, and methods with the phase audits.
+Every figure is read from `results/`, so the dashboard cannot drift from the analysis. The 3D viewer needs the structure files
+and loads 3Dmol.js from a CDN; everything else works offline.
 
 ## Methods in brief
 
