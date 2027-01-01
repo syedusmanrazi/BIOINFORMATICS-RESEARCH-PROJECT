@@ -24,3 +24,10 @@ desktop.ini
 # Local project notes (not published)
 CLAUDE.md
 work.md
+
+# Static site build output — regenerate with scripts/build_static_site.py
+# (same policy as structures/: provenance is kept, the bytes are not)
+web/data/
+web/figures/
+web/assets/
+web/struct/

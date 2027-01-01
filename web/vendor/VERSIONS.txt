@@ -1,0 +1,9 @@
+Third-party JavaScript bundled with this site (copied from npm, unmodified):
+
+  plotly.min.js    plotly.js-cartesian-dist-min 4.4.0   MIT
+  3Dmol-min.js     3dmol 3.0.0                          BSD-3-Clause
+  marked.umd.js    marked 18.4.5                        MIT
+
+Licence texts are in vendor/licenses/. Regenerate with:
+  npm install plotly.js-cartesian-dist-min 3dmol marked
+and copy plotly-cartesian.min.js, build/3Dmol-min.js and lib/marked.umd.js here.

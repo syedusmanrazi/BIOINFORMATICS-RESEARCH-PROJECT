@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henipavirus G conservation — ephrin-binding interface</title>
+<meta name="description" content="Are the ephrin-contact residues of henipavirus attachment glycoprotein G more conserved than the rest of the protein? Comparative sequence and structural bioinformatics of 17 G proteins and 8 crystal structures.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#129516;</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<!-- Libraries are vendored (web/vendor) rather than loaded from a CDN: the site then has no third-party
+     runtime dependency, works offline, and cannot change under us. Versions and licences: vendor/licenses. -->
+<script src="vendor/plotly.min.js" charset="utf-8"></script>
+<script src="vendor/3Dmol-min.js"></script>
+<script src="vendor/marked.umd.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">Henipavirus G<small>Ephrin-binding interface conservation</small></div>
+    <nav id="nav"></nav>
+    <footer>
+      Undergraduate computational study. AI-assisted analysis (Claude), audited phase by phase and not peer
+      reviewed. See Methods for what was and was not done.<br><br>
+      <a id="repoLink" href="#">Source code and data</a>
+    </footer>
+  </aside>
+
+  <main>
+    <!-- ------------------------------------------------------------ Overview -->
+    <section id="overview">
+      <h1>Is the ephrin-binding surface of henipavirus G proteins more conserved?</h1>
+      <p class="lede">Comparative sequence and structural bioinformatics of the attachment glycoprotein (G)</p>
+      <div class="kpis" id="kpis"></div>
+
+      <h2>Primary result</h2>
+      <p id="primaryText"></p>
+      <div class="note" id="primaryNote"></div>
+      <figure>
+        <img src="figures/fig05_contact_vs_noncontact.png" alt="Figure 5: contact versus non-contact conservation">
+        <figcaption>Figure 5. Ephrin-contact columns versus other columns of the G alignment.</figcaption>
+      </figure>
+      <p class="caption">
+        Every number on this site is read from the analysis output files in the repository, not re-computed here,
+        so the site cannot disagree with the report.
+        <a id="reportLink" href="assets/report.pdf">Report (PDF)</a> ·
+        <a id="posterLink" href="assets/poster.pdf">Poster (PDF)</a>
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------------------ Sequences -->
+    <section id="sequences" class="hide">
+      <h1>Sequence dataset</h1>
+      <p class="lede">Every record's protein was verified against the CDS translation of its source genome.</p>
+      <div class="controls" id="speciesFilter"></div>
+      <div class="tablewrap"><table id="seqTable"></table></div>
+      <h2>Sequences excluded at QC</h2>
+      <div class="tablewrap"><table id="exclTable"></table></div>
+      <h2>Pairwise identity (aligned positions, %)</h2>
+      <div id="identityPlot" class="plot"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------ Conservation -->
+    <section id="conservation" class="hide">
+      <h1>Per-position conservation</h1>
+      <p class="lede">Shannon entropy per alignment column, with the experimentally observed ephrin-contact
+        columns marked.</p>
+      <div class="controls">
+        <div class="control"><label>Weighting</label>
+          <div class="seg" id="segWeight">
+            <button data-v="sw" aria-pressed="true">Species-weighted</button>
+            <button data-v="raw" aria-pressed="false">Unweighted</button>
+          </div>
+        </div>
+        <div class="control"><label>Metric</label>
+          <div class="seg" id="segMetric">
+            <button data-v="entropy" aria-pressed="true">Shannon entropy</button>
+            <button data-v="dom" aria-pressed="false">Dominant-residue frequency</button>
+          </div>
+        </div>
+        <div class="control"><label>Residue numbering of</label>
+          <select id="refSelect"></select>
+        </div>
+        <div class="control"><label>Columns <span id="rangeLabel"></span></label>
+          <input type="range" id="rangeLo" min="1" value="1">
+          <input type="range" id="rangeHi" min="1">
+        </div>
+      </div>
+      <div id="consPlot" class="plot"></div>
+      <p class="caption">Columns with more than 50% gaps are excluded (blank). Low entropy means little variation
+        among these 17 sequences; it is not evidence of functional constraint.</p>
+      <h2>Columns in the selected range</h2>
+      <div class="tablewrap"><table id="consTable"></table></div>
+      <a class="dl" href="data/conservation.json" download>Download the per-column data (JSON)</a>
+    </section>
+
+    <!-- ------------------------------------------------------------ Phylogeny -->
+    <section id="phylogeny" class="hide">
+      <h1>Maximum-likelihood phylogeny of G proteins</h1>
+      <figure>
+        <img src="figures/fig01_ml_tree.png" alt="Figure 1: maximum-likelihood tree">
+        <figcaption>Figure 1. Midpoint-rooted for display; branch labels are SH-aLRT / UFBoot support.</figcaption>
+      </figure>
+      <div class="md" id="phyloText"></div>
+      <div class="note">Gene tree of one protein, midpoint-rooted for display, no outgroup. The order of the
+        Cedar, Ghana and Langya/Mojiang lineages is not resolved.</div>
+    </section>
+
+    <!-- ------------------------------------------------------------ Structures -->
+    <section id="structures" class="hide">
+      <h1>Experimentally observed G–ephrin interfaces</h1>
+      <div class="controls">
+        <div class="control"><label>Structure</label><select id="pdbSelect"></select></div>
+        <div class="control"><label>Complex copy (viral chain)</label><select id="chainSelect"></select></div>
+        <div class="control"><label>Contact cutoff (Å)</label>
+          <div class="seg" id="segCut">
+            <button data-v="c40" aria-pressed="false">4.0</button>
+            <button data-v="c45" aria-pressed="true">4.5</button>
+            <button data-v="c55" aria-pressed="false">5.5</button>
+          </div>
+        </div>
+      </div>
+      <p class="caption" id="pdbCaption"></p>
+      <div class="grid2">
+        <div>
+          <div class="viewer" id="viewer"></div>
+          <p class="caption">Grey: G; blue: ephrin; red sticks: G residues within the cutoff of the partner chain.
+            The viewer shows one complex copy and uses 3Dmol.js, bundled with the site.</p>
+        </div>
+        <div>
+          <div class="kpi"><b id="contactCount">—</b><span>contact residues in this copy</span></div>
+          <div class="tablewrap" style="margin-top:14px"><table id="resTable"></table></div>
+        </div>
+      </div>
+      <h2>Contact columns across all structures</h2>
+      <figure>
+        <img src="figures/fig04_interface_map.png" alt="Figure 4: interface map">
+        <figcaption>Figure 4. Direct experimental observation applies only to the virus of each structure.
+          Langya and Mojiang have no ephrin complex; their positions are inferred by homology only.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ------------------------------------------------------------ Statistics -->
+    <section id="statistics" class="hide">
+      <h1>Contact versus non-contact columns</h1>
+      <p class="lede">The primary analysis was fixed before testing. Every other row is secondary and unadjusted
+        for multiple testing.</p>
+      <p>Species-weighted entropy, union of the contact columns from all 8 structures at 4.5 Å, against all other
+        analysis columns. Inference uses a circular-shift permutation test, which respects the clustering of
+        neighbouring columns, and a 10-column block bootstrap for the interval. Columns are not independent
+        replicates, so a naive test across columns would overstate the evidence.</p>
+      <div class="tablewrap"><table id="statsTable"></table></div>
+      <figure>
+        <img src="figures/fig05_contact_vs_noncontact.png" alt="Figure 5: effect sizes">
+        <figcaption>Figure 5. Effect size and sensitivity analyses.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ------------------------------------------------------------ Methods -->
+    <section id="methods" class="hide">
+      <h1>Methods, provenance and limits</h1>
+      <div class="panel">
+        <h3 style="margin-top:0">Pipeline</h3>
+        <p>NCBI Entrez retrieval (verified against genome CDS translations) → QC → MAFFT L-INS-i → IQ-TREE 2
+          (ModelFinder, UFBoot2, SH-aLRT) → per-column entropy → mmCIF interface analysis (own parser, SciPy
+          cKDTree, 4.5 Å) → permutation and bootstrap statistics.</p>
+        <h3>Limits that matter</h3>
+        <ul>
+          <li>17 sequences across six virus groups, one with a single sequence; the set was chosen to maximise divergence.</li>
+          <li>Columns are not independent replicates and the lineages share ancestry; hence the permutation test and block bootstrap.</li>
+          <li>No codon model or selection analysis was run. Nothing here shows positive or purifying selection,
+            receptor specificity, host range or infectivity.</li>
+          <li>Novelty is not claimed: earlier structural work (Lee et al. 2015, PNAS) already compared conserved
+            ephrin-B2 binding across Ghana, Nipah and Hendra G.</li>
+          <li>AI-assisted: the analysis and code were produced with Claude and audited phase by phase.</li>
+        </ul>
+      </div>
+      <h2>Summaries</h2>
+      <div class="md" id="summaries"></div>
+      <h2>Phase audits</h2>
+      <div id="audits"></div>
+      <h2>Environment</h2>
+      <pre id="versions"></pre>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
