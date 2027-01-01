@@ -182,11 +182,6 @@ Every sequence, structure and reference traces to NCBI, RCSB, Europe PMC or Cros
 invented. Each phase ended with a written audit that records what was run, what failed and what is incomplete
 ([`results/audits/`](results/audits/)). Tool versions, parameters, seeds and checksums are in `env/versions.txt`.
 
-## AI assistance
-
-The analysis, code and first draft of the report were produced with **Claude** (Anthropic) working under the repository owner's
-direction, and were audited phase by phase. Nothing here has been peer reviewed.
-
 ## License
 
 MIT. Copyright © 2026 Syed Usman Razi. See [`LICENSE`](LICENSE).
